@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupe Scolaire l'Émeraude | Excellence & Avenir</title>
+    <meta name="description"
+        content="Bienvenue au Groupe Scolaire l'Émeraude. Une éducation d'excellence de la maternelle au lycée.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="assets/images/logo.png" alt="Logo" style="height: 40px;">
+                    ÉMERAUDE <span>ACADEMY</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="about.html">À Propos</a></li>
+                    <li><a href="programs.html">Formations</a></li>
+                    <li><a href="admissions.html">Admission</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <h1>Former l'Avenir d'Aujourd'hui</h1>
+            <p>Une éducation de classe mondiale alliant excellence académique, innovation et valeurs humaines au cœur
+                d'un environnement inspirant.</p>
+            <div class="hero-btns">
+                <a href="admissions.html" class="btn btn-accent">S'inscrire</a>
+                <a href="programs.html" class="btn btn-outline-hero">Découvrir nos cours</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="section-padding bg-light" id="historySection">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 4rem; align-items: center;">
+                <div class="intro-img history-animate from-left" style="position: relative;">
+                    <img src="assets/images/classroom.png" alt="Classe Émeraude"
+                        style="border-radius: 20px; box-shadow: 30px 30px 0 var(--primary-light);">
+                </div>
+                <div class="intro-content history-animate from-right">
+                    <span
+                        style="color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Bienvenue
+                        à l'Émeraude</span>
+                    <h2 style="font-size: 2.5rem; margin: 1rem 0; line-height: 1.2;">L'excellence académique à portée de
+                        main</h2>
+                    <p style="margin-bottom: 1.5rem; color: var(--slate-800);">Le Groupe Scolaire l'Émeraude est bien
+                        plus qu'une simple institution éducative. C'est un lieu d'épanouissement où chaque enfant est
+                        accompagné pour atteindre son plein potentiel grâce à une pédagogie innovante et bienveillante.
+                    </p>
+                    <a href="about.html" class="btn btn-primary">En savoir plus sur nous</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos Atouts Majeurs -->
+    <section class="section-padding" id="atoutsSection" style="background: white;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 4rem;" id="atoutsHeader">
+                <h2 style="font-size: 2.5rem; text-align: center;">Nos Atouts Majeurs</h2>
+                <div style="width: 80px; height: 4px; background: var(--accent); margin: 1rem auto;"></div>
+            </div>
+
+            <div id="atoutsGrid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <!-- Excellence -->
+                <div class="atout-card-new" onclick="showAtout('excellence')"
+                    style="background: white; padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s ease; border: 1px solid #f1f5f9;">
+                    <div
+                        style="width: 70px; height: 70px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-award" style="font-size: 2rem; color: var(--primary);"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.8rem;">Excellence</h3>
+                    <p style="color: var(--slate-600);">Le dépassement de soi et le succès académique comme priorité.
+                    </p>
+                    <span
+                        style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary); font-weight: 700; margin-top: 1.5rem; font-size: 0.85rem; text-transform: uppercase;">Découvrir
+                        <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <!-- Discipline -->
+                <div class="atout-card-new" onclick="showAtout('discipline')"
+                    style="background: white; padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s ease; border: 1px solid #f1f5f9;">
+                    <div
+                        style="width: 70px; height: 70px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-handshake" style="font-size: 2rem; color: var(--accent);"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.8rem;">Discipline</h3>
+                    <p style="color: var(--slate-600);">Rigueur et respect au cœur de notre encadrement quotidien.</p>
+                    <span
+                        style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary); font-weight: 700; margin-top: 1.5rem; font-size: 0.85rem; text-transform: uppercase;">Découvrir
+                        <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <!-- Innovation -->
+                <div class="atout-card-new" onclick="showAtout('innovation')"
+                    style="background: white; padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s ease; border: 1px solid #f1f5f9;">
+                    <div
+                        style="width: 70px; height: 70px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--primary);"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.8rem;">Innovation</h3>
+                    <p style="color: var(--slate-600);">Des outils modernes pour relever les défis de demain.</p>
+                    <span
+                        style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary); font-weight: 700; margin-top: 1.5rem; font-size: 0.85rem; text-transform: uppercase;">Découvrir
+                        <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <!-- Détail: Excellence -->
+            <div class="atout-detail" id="atout-excellence">
+                <a onclick="hideAtout()" class="atout-btn-retour"><i class="fas fa-arrow-left"></i> Retour aux
+                    atouts</a>
+                <div
+                    style="background: white; border-radius: 30px; padding: 3.5rem; box-shadow: var(--shadow-md); border: 1px solid #f1f5f9;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div
+                            style="width: 70px; height: 70px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-award" style="font-size: 2rem; color: var(--primary);"></i>
+                        </div>
+                        <h2 style="font-size: 2.5rem; color: var(--slate-900);">L'Excellence Académique</h2>
+                    </div>
+                    <p style="color: var(--slate-700); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2.5rem;">
+                        L'excellence à l'Émeraude n'est pas une option, c'est une culture. Nous accompagnons chaque
+                        élève pour qu'il donne le meilleur de lui-même.</p>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem;">
+                        <div style="background: #f8fafc; padding: 2rem; border-radius: 20px;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.8rem;"><i
+                                    class="fas fa-check-circle"></i> Rigueur</h4>
+                            <p style="font-size: 0.95rem;">Suivi hebdomadaire des performances et remédiation
+                                personnalisée.</p>
+                        </div>
+                        <div style="background: #f8fafc; padding: 2rem; border-radius: 20px;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.8rem;"><i class="fas fa-star"></i>
+                                Palmarès</h4>
+                            <p style="font-size: 0.95rem;">Des taux de réussite constants dépassant les 95% aux examens
+                                nationaux.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détail: Discipline -->
+            <div class="atout-detail" id="atout-discipline">
+                <a onclick="hideAtout()" class="atout-btn-retour"><i class="fas fa-arrow-left"></i> Retour aux
+                    atouts</a>
+                <div
+                    style="background: white; border-radius: 30px; padding: 3.5rem; box-shadow: var(--shadow-md); border: 1px solid #f1f5f9;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div
+                            style="width: 70px; height: 70px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-handshake" style="font-size: 2rem; color: var(--accent);"></i>
+                        </div>
+                        <h2 style="font-size: 2.5rem; color: var(--slate-900);">Rigueur et Discipline</h2>
+                    </div>
+                    <p style="color: var(--slate-700); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2.5rem;">La
+                        discipline est le fondement de la réussite. Nous enseignons à nos élèves le respect des règles,
+                        de soi et des autres.</p>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem;">
+                        <div style="background: #fffbeb; padding: 2rem; border-radius: 20px;">
+                            <h4 style="color: var(--accent); margin-bottom: 0.8rem;"><i class="fas fa-user-shield"></i>
+                                Encadrement</h4>
+                            <p style="font-size: 0.95rem;">Un environnement structuré favorisant la concentration et le
+                                travail.</p>
+                        </div>
+                        <div style="background: #fffbeb; padding: 2rem; border-radius: 20px;">
+                            <h4 style="color: var(--accent); margin-bottom: 0.8rem;"><i class="fas fa-clock"></i>
+                                Ponctualité</h4>
+                            <p style="font-size: 0.95rem;">Le respect strict du temps comme valeur fondamentale de
+                                réussite future.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détail: Innovation -->
+            <div class="atout-detail" id="atout-innovation">
+                <a onclick="hideAtout()" class="atout-btn-retour"><i class="fas fa-arrow-left"></i> Retour aux
+                    atouts</a>
+                <div
+                    style="background: white; border-radius: 30px; padding: 3.5rem; box-shadow: var(--shadow-md); border: 1px solid #f1f5f9;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div
+                            style="width: 70px; height: 70px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--primary);"></i>
+                        </div>
+                        <h2 style="font-size: 2.5rem; color: var(--slate-900);">Pédagogie Innovante</h2>
+                    </div>
+                    <p style="color: var(--slate-700); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2.5rem;">Nous
+                        intégrons les outils numériques et les méthodes actives pour préparer nos élèves aux métiers de
+                        demain.</p>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem;">
+                        <div style="background: #f8fafc; padding: 2rem; border-radius: 20px;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.8rem;"><i class="fas fa-laptop-code"></i>
+                                Numérique</h4>
+                            <p style="font-size: 0.95rem;">Salles équipées, initiation à l'informatique et outils
+                                interactifs.</p>
+                        </div>
+                        <div style="background: #f8fafc; padding: 2rem; border-radius: 20px;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.8rem;"><i class="fas fa-flask"></i>
+                                Projets</h4>
+                            <p style="font-size: 0.95rem;">Approche par projet et ateliers de robotique hebdomadaires.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Quick Stats / Highlights -->
+    <section style="background-color: var(--slate-900); padding: 60px 0; color: white;" id="statsSection">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+                <div class="stat-item" style="opacity: 0; transform: translateY(30px); transition: all 0.6s ease;">
+                    <h3 style="font-size: 3rem; color: var(--accent);"><span class="counter" data-target="15"
+                            data-suffix="+">0</span></h3>
+                    <p>Années d'excellence</p>
+                </div>
+                <div class="stat-item"
+                    style="opacity: 0; transform: translateY(30px); transition: all 0.6s ease 0.15s;">
+                    <h3 style="font-size: 3rem; color: var(--accent);"><span class="counter" data-target="95"
+                            data-suffix="%">0</span></h3>
+                    <p>Réussite aux examens</p>
+                </div>
+                <div class="stat-item" style="opacity: 0; transform: translateY(30px); transition: all 0.6s ease 0.3s;">
+                    <h3 style="font-size: 3rem; color: var(--accent);"><span class="counter" data-target="20"
+                            data-suffix="+">0</span></h3>
+                    <p>Activités clubs</p>
+                </div>
+                <div class="stat-item"
+                    style="opacity: 0; transform: translateY(30px); transition: all 0.6s ease 0.45s;">
+                    <h3 style="font-size: 3rem; color: var(--accent);"><span class="counter" data-target="500"
+                            data-suffix="+">0</span></h3>
+                    <p>Élèves épanouis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Résultats aux Examens -->
+    <section class="section-padding" id="resultsSection"
+        style="background: linear-gradient(rgba(6, 95, 70, 0.92), rgba(6, 95, 70, 0.92)), url('assets/images/sports.png') center/cover;">
+        <div class="container">
+            <div class="results-container" style="position: relative; overflow: hidden; text-align: center;">
+                <div class="section-title" style="margin-bottom: 3rem;">
+                    <h2 style="color: white; font-size: 2.8rem; font-weight: 800;">L'Excellence en Chiffres</h2>
+                    <div style="width: 80px; height: 4px; background: var(--accent); margin: 1.5rem auto;"></div>
+                    <p
+                        style="color: var(--accent); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Résultats 2023</p>
+                </div>
+
+                <div class="results-grid">
+                    <!-- CFEE -->
+                    <div class="result-item"
+                        style="opacity: 0; transform: translateY(40px); transition: all 0.8s ease;">
+                        <div class="progress-container">
+                            <svg class="progress-ring-svg" viewBox="0 0 160 160">
+                                <circle class="progress-ring-circle-bg" cx="80" cy="80" r="70"></circle>
+                                <circle class="progress-ring-circle" id="cfee-ring" cx="80" cy="80" r="70"
+                                    data-pct="100"></circle>
+                            </svg>
+                            <h3><span class="counter" data-target="100" data-suffix="%">0</span></h3>
+                        </div>
+                        <p>CFEE</p>
+                    </div>
+                    <!-- BFEM -->
+                    <div class="result-item"
+                        style="opacity: 0; transform: translateY(40px); transition: all 0.8s ease 0.2s;">
+                        <div class="progress-container">
+                            <svg class="progress-ring-svg" viewBox="0 0 160 160">
+                                <circle class="progress-ring-circle-bg" cx="80" cy="80" r="70"></circle>
+                                <circle class="progress-ring-circle" id="bfem-ring" cx="80" cy="80" r="70"
+                                    data-pct="98"></circle>
+                            </svg>
+                            <h3><span class="counter" data-target="98" data-suffix="%">0</span></h3>
+                        </div>
+                        <p>BFEM</p>
+                    </div>
+                    <!-- Bac -->
+                    <div class="result-item"
+                        style="opacity: 0; transform: translateY(40px); transition: all 0.8s ease 0.4s;">
+                        <div class="progress-container">
+                            <svg class="progress-ring-svg" viewBox="0 0 160 160">
+                                <circle class="progress-ring-circle-bg" cx="80" cy="80" r="70"></circle>
+                                <circle class="progress-ring-circle" id="bac-ring" cx="80" cy="80" r="70" data-pct="95">
+                                </circle>
+                            </svg>
+                            <h3><span class="counter" data-target="95" data-suffix="%">0</span></h3>
+                        </div>
+                        <p>Baccalauréat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos Niveaux d'Enseignement -->
+    <section class="section-padding bg-light" id="niveauxSection">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; text-align: center;">Nos Niveaux d'Enseignement</h2>
+                <div style="width: 80px; height: 4px; background: var(--accent); margin: 1rem auto;"></div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Maternelle -->
+                <div class="niveau-card"
+                    style="background: white; padding: 2.5rem; border-radius: 30px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05); border-top: 5px solid var(--primary); opacity: 0; transform: translateY(40px); transition: all 0.6s ease; text-align: left;">
+                    <h3 style="margin-bottom: 2rem; color: var(--slate-900); font-size: 1.6rem; font-weight: 800;">
+                        Maternelle</h3>
+                    <p style="margin-bottom: 2.5rem; color: var(--slate-600); font-size: 1.1rem; line-height: 1.7;">Un
+                        environnement ludique et sécurisé pour l'éveil et les premières découvertes de votre enfant.</p>
+                    <a href="programs.html#maternelle"
+                        style="color: var(--primary); font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">Découvrir
+                        <i class="fas fa-arrow-right-long"></i></a>
+                </div>
+                <!-- Primaire -->
+                <div class="niveau-card"
+                    style="background: white; padding: 2.5rem; border-radius: 30px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05); border-top: 5px solid var(--accent); opacity: 0; transform: translateY(40px); transition: all 0.6s ease 0.2s; text-align: left;">
+                    <h3 style="margin-bottom: 2rem; color: var(--slate-900); font-size: 1.6rem; font-weight: 800;">
+                        Primaire</h3>
+                    <p style="margin-bottom: 2.5rem; color: var(--slate-600); font-size: 1.1rem; line-height: 1.7;">
+                        Bâtir des bases solides en lecture, écriture et calcul tout en stimulant la curiosité
+                        intellectuelle.</p>
+                    <a href="programs.html#primaire"
+                        style="color: var(--accent); font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">Découvrir
+                        <i class="fas fa-arrow-right-long"></i></a>
+                </div>
+                <!-- Secondaire -->
+                <div class="niveau-card"
+                    style="background: white; padding: 2.5rem; border-radius: 30px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05); border-top: 5px solid var(--primary-dark); opacity: 0; transform: translateY(40px); transition: all 0.6s ease 0.4s; text-align: left;">
+                    <h3 style="margin-bottom: 2rem; color: var(--slate-900); font-size: 1.6rem; font-weight: 800;">
+                        Secondaire</h3>
+                    <p style="margin-bottom: 2.5rem; color: var(--slate-600); font-size: 1.1rem; line-height: 1.7;">
+                        Préparer nos futurs leaders aux défis des examens nationaux et internationaux.</p>
+                    <a href="programs.html#secondaire"
+                        style="color: var(--primary-dark); font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem;">Découvrir
+                        <i class="fas fa-arrow-right-long"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notre Équipe -->
+    <section class="section-padding bg-white" id="teamPreview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Équipe</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="team-grid-home">
+                <!-- M. Fall -->
+                <div class="team-card-home" data-member="fall" style="cursor: pointer;">
+                    <div class="team-img-home">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="team-info-home">
+                        <h4>M. Fall</h4>
+                        <span>Directeur Général</span>
+                        <button class="btn-voir-profil">Voir Profil</button>
+                    </div>
+                </div>
+                <!-- Mme Ndiaye -->
+                <div class="team-card-home" data-member="ndiaye" style="cursor: pointer;">
+                    <div class="team-img-home" style="color: var(--accent); background: rgba(212,175,55,0.1);">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="team-info-home">
+                        <h4>Mme Ndiaye</h4>
+                        <span>Dir. Études</span>
+                        <button class="btn-voir-profil btn-voir-profil-accent">Voir Profil</button>
+                    </div>
+                </div>
+                <!-- M. Sow -->
+                <div class="team-card-home" data-member="sow" style="cursor: pointer;">
+                    <div class="team-img-home">
+                        <i class="fas fa-chalkboard-user"></i>
+                    </div>
+                    <div class="team-info-home">
+                        <h4>M. Sow</h4>
+                        <span>Pr. Mathématiques</span>
+                        <button class="btn-voir-profil">Voir Profil</button>
+                    </div>
+                </div>
+                <!-- Mme Diop -->
+                <div class="team-card-home" data-member="diop" style="cursor: pointer;">
+                    <div class="team-img-home" style="color: var(--accent); background: rgba(212,175,55,0.1);">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="team-info-home">
+                        <h4>Mme Diop</h4>
+                        <span>Pr. Sciences</span>
+                        <button class="btn-voir-profil btn-voir-profil-accent">Voir Profil</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal pour l'équipe -->
+    <div id="teamModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <div id="modalIcon" class="modal-icon"></div>
+                <div class="modal-title">
+                    <h3 id="modalName"></h3>
+                    <p id="modalRole" style="color: var(--accent); font-weight: 600;"></p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4><i class="fas fa-briefcase"></i> Expérience</h4>
+                    <p id="modalExperience"></p>
+                </div>
+                <div class="modal-section">
+                    <h4><i class="fas fa-graduation-cap"></i> Parcours</h4>
+                    <p id="modalParcours"></p>
+                </div>
+                <div class="modal-section">
+                    <h4><i class="fas fa-lightbulb"></i> Philosophie</h4>
+                    <p id="modalPhilosophie"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nos Services & Infrastructures -->
+    <section class="section-padding bg-light" id="servicesSection">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 4rem;" id="servicesHeader">
+                <h2 style="font-size: 2.5rem; text-align: center;">Nos Services & Infrastructures</h2>
+                <div style="width: 80px; height: 4px; background: var(--accent); margin: 1rem auto;"></div>
+            </div>
+
+            <div id="servicesGrid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
+                <!-- Cantine -->
+                <div class="atout-card-new" onclick="showService('cantine')"
+                    style="background: white; padding: 2rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s ease; border: 1px solid #f1f5f9;">
+                    <div
+                        style="width: 60px; height: 60px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-utensils" style="font-size: 1.8rem; color: var(--primary);"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem;">Cantine Scolaire</h3>
+                    <p style="color: var(--slate-600); font-size: 0.95rem;">Des repas sains et équilibrés préparés frais
+                        chaque jour.</p>
+                    <span
+                        style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary); font-weight: 700; margin-top: 1.5rem; font-size: 0.8rem; text-transform: uppercase;">Détails
+                        <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <!-- Transport -->
+                <div class="atout-card-new" onclick="showService('transport')"
+                    style="background: white; padding: 2rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s ease; border: 1px solid #f1f5f9;">
+                    <div
+                        style="width: 60px; height: 60px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-bus" style="font-size: 1.8rem; color: var(--accent);"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem;">Transport</h3>
+                    <p style="color: var(--slate-600); font-size: 0.95rem;">Un service de ramassage sécurisé couvrant
+                        toute la ville.</p>
+                    <span
+                        style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary); font-weight: 700; margin-top: 1.5rem; font-size: 0.8rem; text-transform: uppercase;">Détails
+                        <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <!-- Bibliothèque -->
+                <div class="atout-card-new" onclick="showService('biblio')"
+                    style="background: white; padding: 2rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s ease; border: 1px solid #f1f5f9;">
+                    <div
+                        style="width: 60px; height: 60px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-book-reader" style="font-size: 1.8rem; color: var(--primary);"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem;">Bibliothèque</h3>
+                    <p style="color: var(--slate-600); font-size: 0.95rem;">Ressources pédagogiques et numériques de
+                        pointe.</p>
+                    <span
+                        style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary); font-weight: 700; margin-top: 1.5rem; font-size: 0.8rem; text-transform: uppercase;">Détails
+                        <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <!-- Sport -->
+                <div class="atout-card-new" onclick="showService('sport')"
+                    style="background: white; padding: 2rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.3s ease; border: 1px solid #f1f5f9;">
+                    <div
+                        style="width: 60px; height: 60px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-volleyball-ball" style="font-size: 1.8rem; color: var(--accent);"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 0.8rem;">Sports & Clubs</h3>
+                    <p style="color: var(--slate-600); font-size: 0.95rem;">Épanouissement physique et activités
+                        extra-scolaires.</p>
+                    <span
+                        style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary); font-weight: 700; margin-top: 1.5rem; font-size: 0.8rem; text-transform: uppercase;">Détails
+                        <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <!-- Détail: Cantine -->
+            <div class="atout-detail" id="service-cantine">
+                <a onclick="hideService()" class="atout-btn-retour"><i class="fas fa-arrow-left"></i> Retour aux
+                    services</a>
+                <div
+                    style="background: white; border-radius: 30px; padding: 3rem; box-shadow: var(--shadow-md); border: 1px solid #f1f5f9;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div
+                            style="width: 70px; height: 70px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-utensils" style="font-size: 2rem; color: var(--primary);"></i>
+                        </div>
+                        <h2 style="font-size: 2.2rem; color: var(--slate-900);">Cantine Scolaire</h2>
+                    </div>
+                    <p style="color: var(--slate-700); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2rem;">Notre
+                        cantine propose des menus variés, équilibrés et contrôlés par des professionnels de la nutrition
+                        pour garantir l'énergie nécessaire à l'apprentissage.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-leaf"></i>
+                                Fraîcheur</h4>
+                            <p style="font-size: 0.9rem;">Produits locaux et frais livrés quotidiennement.</p>
+                        </div>
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i
+                                    class="fas fa-shield-heart"></i> Hygiène</h4>
+                            <p style="font-size: 0.9rem;">Respect strict des normes sanitaires internationales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détail: Transport -->
+            <div class="atout-detail" id="service-transport">
+                <a onclick="hideService()" class="atout-btn-retour"><i class="fas fa-arrow-left"></i> Retour aux
+                    services</a>
+                <div
+                    style="background: white; border-radius: 30px; padding: 3rem; box-shadow: var(--shadow-md); border: 1px solid #f1f5f9;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div
+                            style="width: 70px; height: 70px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-bus" style="font-size: 2rem; color: var(--accent);"></i>
+                        </div>
+                        <h2 style="font-size: 2.2rem; color: var(--slate-900);">Transport Scolaire</h2>
+                    </div>
+                    <p style="color: var(--slate-700); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2rem;">Un
+                        parc de bus modernes et climatisés assure le ramassage des élèves dans les meilleures conditions
+                        de sécurité et de ponctualité.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                        <div style="background: #fffbeb; padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--accent); margin-bottom: 0.5rem;"><i
+                                    class="fas fa-map-marked-alt"></i> Couverture</h4>
+                            <p style="font-size: 0.9rem;">Lignes desservant tous les quartiers majeurs de Thiès.</p>
+                        </div>
+                        <div style="background: #fffbeb; padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--accent); margin-bottom: 0.5rem;"><i class="fas fa-user-check"></i>
+                                Vigilance</h4>
+                            <p style="font-size: 0.9rem;">Présence d'un surveillant dédié dans chaque véhicule.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détail: Bibliothèque -->
+            <div class="atout-detail" id="service-biblio">
+                <a onclick="hideService()" class="atout-btn-retour"><i class="fas fa-arrow-left"></i> Retour aux
+                    services</a>
+                <div
+                    style="background: white; border-radius: 30px; padding: 3rem; box-shadow: var(--shadow-md); border: 1px solid #f1f5f9;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div
+                            style="width: 70px; height: 70px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-book-reader" style="font-size: 2rem; color: var(--primary);"></i>
+                        </div>
+                        <h2 style="font-size: 2.2rem; color: var(--slate-900);">Bibliothèque & Tech</h2>
+                    </div>
+                    <p style="color: var(--slate-700); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2rem;">Un
+                        espace dédié à la connaissance combinant fonds documentaire classique et ressources numériques
+                        interactives.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-laptop"></i>
+                                E-learning</h4>
+                            <p style="font-size: 0.9rem;">Accès à des plateformes éducatives internationales.</p>
+                        </div>
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-book"></i> Fond
+                            </h4>
+                            <p style="font-size: 0.9rem;">Plus de 5000 ouvrages pour tous les niveaux.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détail: Sport -->
+            <div class="atout-detail" id="service-sport">
+                <a onclick="hideService()" class="atout-btn-retour"><i class="fas fa-arrow-left"></i> Retour aux
+                    services</a>
+                <div
+                    style="background: white; border-radius: 30px; padding: 3rem; box-shadow: var(--shadow-md); border: 1px solid #f1f5f9;">
+                    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div
+                            style="width: 70px; height: 70px; border-radius: 50%; background: rgba(212,175,55,0.1); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-volleyball-ball" style="font-size: 2rem; color: var(--accent);"></i>
+                        </div>
+                        <h2 style="font-size: 2.2rem; color: var(--slate-900);">Sports & Clubs</h2>
+                    </div>
+                    <p style="color: var(--slate-700); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2rem;">Nous
+                        encourageons le dépassement de soi et l'esprit d'équipe à travers de nombreuses disciplines
+                        sportives et artistiques.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                        <div style="background: #fffbeb; padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--accent); margin-bottom: 0.5rem;"><i class="fas fa-trophy"></i>
+                                Compétition</h4>
+                            <p style="font-size: 0.9rem;">Participation aux tournois inter-scolaires régionaux.</p>
+                        </div>
+                        <div style="background: #fffbeb; padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--accent); margin-bottom: 0.5rem;"><i class="fas fa-music"></i> Arts
+                            </h4>
+                            <p style="font-size: 0.9rem;">Clubs de musique, théâtre et robotique.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="section-padding" style="background: #F8FAFC;">
+        <div class="container">
+            <div class="section-title-wrapper">
+                <div class="title-line"></div>
+                <h2 class="decorated-title">Témoignages de nos Familles</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="testimonial-slider-new">
+                <div class="testimonial-track-new" id="testimonialTrack">
+                    <!-- Témoignage 1 -->
+                    <div class="testimonial-card-new">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="quote">"Une école exceptionnelle où mes enfants s'épanouissent chaque jour.
+                            L'encadrement est professionnel et bienveillant. Je recommande vivement !"</p>
+                        <div class="author-info">
+                            <h4 class="author-name">Mme Sy</h4>
+                            <p class="author-role">Parent d'élève – Primaire</p>
+                        </div>
+                    </div>
+                    <!-- Témoignage 2 -->
+                    <div class="testimonial-card-new">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="quote">"Groupe Scolaire l'Émeraude a transformé mon fils. Ses résultats se sont
+                            améliorés de façon remarquable. Merci à toute l'équipe !"</p>
+                        <div class="author-info">
+                            <h4 class="author-name">Mme Ndiaye</h4>
+                            <p class="author-role">Parent d'élève – Collège</p>
+                        </div>
+                    </div>
+                    <!-- Témoignage 3 -->
+                    <div class="testimonial-card-new">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="quote">"Un cadre d'apprentissage moderne et sécurisé. Le suivi pédagogique est
+                            vraiment personnalisé et l'équipe est toujours disponible."</p>
+                        <div class="author-info">
+                            <h4 class="author-name">M. Fall</h4>
+                            <p class="author-role">Parent d'élève – Primaire</p>
+                        </div>
+                    </div>
+                    <!-- Témoignage 4 -->
+                    <div class="testimonial-card-new">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="quote">"L'excellence académique est au rendez-vous. Mon fils a énormément progressé en
+                            mathématiques et en sciences grâce au soutien des professeurs."</p>
+                        <div class="author-info">
+                            <h4 class="author-name">M. Diop</h4>
+                            <p class="author-role">Parent d'élève – Lycée</p>
+                        </div>
+                    </div>
+                    <!-- Témoignage 5 -->
+                    <div class="testimonial-card-new">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="quote">"L'ouverture internationale et les activités périscolaires sont un vrai plus.
+                            Ma fille adore le club de robotique !"</p>
+                        <div class="author-info">
+                            <h4 class="author-name">Mme Diallo</h4>
+                            <p class="author-role">Parent d'élève – Primaire</p>
+                        </div>
+                    </div>
+                    <!-- Témoignage 6 -->
+                    <div class="testimonial-card-new">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="quote">"Une administration à l'écoute et une communication fluide. On se sent vraiment
+                            partenaire de l'éducation de nos enfants."</p>
+                        <div class="author-info">
+                            <h4 class="author-name">M. Gueye</h4>
+                            <p class="author-role">Parent d'élève – Collège</p>
+                        </div>
+                    </div>
+                    <!-- Témoignage 7 -->
+                    <div class="testimonial-card-new">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="quote">"La discipline et les valeurs inculquées font toute la différence. C'est plus
+                            qu'une école, c'est une véritable famille."</p>
+                        <div class="author-info">
+                            <h4 class="author-name">Mme Sarr</h4>
+                            <p class="author-role">Parent d'élève – Primaire</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-nav-new">
+                    <button id="prevBtn" class="nav-btn prev"><i class="fas fa-chevron-left"></i></button>
+                    <button id="nextBtn" class="nav-btn next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <a href="index.html" class="logo" style="color: var(--white); margin-bottom: 1.5rem;">ÉMERAUDE
+                        <span>ACADEMY</span></a>
+                    <p style="color: #94A3B8; margin-bottom: 1.5rem;">L'excellence académique alliée aux valeurs
+                        humaines pour former les leaders de demain à Thiès.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://facebook.com" target="_blank"
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center;"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center;"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/221788636577" target="_blank"
+                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center;"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-section-title">Liens Rapides</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="programs.html">Formations</a></li>
+                        <li><a href="admissions.html">Inscriptions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-section-title">Contact</h4>
+                    <p style="color: #94A3B8; font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-location-dot"
+                            style="margin-right: 0.4rem;"></i> Thiès, Sénégal</p>
+                    <p style="color: #94A3B8; font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-phone"
+                            style="margin-right: 0.4rem;"></i> +221 78 863 65 77</p>
+                    <p style="color: #94A3B8; font-size: 0.9rem;"><i class="fas fa-envelope"
+                            style="margin-right: 0.4rem;"></i> contact@emeraude-academy.sn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Groupe Scolaire l'Émeraude. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <!-- Boutons Flottants -->
+    <a href="#header" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <a href="https://wa.me/221788636577" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</body>
+
+</html>

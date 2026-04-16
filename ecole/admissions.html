@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission | Groupe Scolaire l'Émeraude</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="padding-top: 80px;">
+
+    <!-- Header -->
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                     <img src="assets/images/logo.png" alt="Logo" style="height: 40px;">
+                    ÉMERAUDE <span>ACADEMY</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">À Propos</a></li>
+                    <li><a href="programs.html">Formations</a></li>
+                    <li><a href="admissions.html" class="active">Admission</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 5rem;">
+                <div>
+                    <h1 style="font-size: 3rem; margin-bottom: 2rem; color: var(--primary);">Rejoignez notre Famille</h1>
+                    <p style="margin-bottom: 2rem; font-size: 1.1rem;">L'inscription au Groupe Scolaire l'Émeraude est ouverte toute l'année. Suivez ces étapes simples pour offrir le meilleur avenir à votre enfant.</p>
+                    
+                    <div style="margin-bottom: 3rem;">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--accent);">📑 Documents à fournir</h3>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 0.8rem;">🔹 2 photos d'identité</li>
+                            <li style="margin-bottom: 0.8rem;">🔹 Extrait de naissance</li>
+                            <li style="margin-bottom: 0.8rem;">🔹 Bulletins de l'année précédente</li>
+                            <li style="margin-bottom: 0.8rem;">🔹 Certificat de visite médicale</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 3rem; border-radius: 30px; box-shadow: var(--shadow-lg); border: 1px solid var(--slate-100);">
+                    <h2 style="margin-bottom: 2rem;">Pré-inscription en ligne</h2>
+                    <form onsubmit="event.preventDefault(); alert('Merci ! Votre demande de pré-inscription a été envoyée avec succès.');" class="admission-form">
+                        
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">Informations de l'élève</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nom complet de l'enfant</label>
+                                <input type="text" placeholder="Ex: Jean Dupont" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date de naissance</label>
+                                <input type="date" required>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Niveau souhaité</label>
+                                <select required>
+                                    <option value="" disabled selected>Choisir un niveau</option>
+                                    <option>Maternelle</option>
+                                    <option>Primaire</option>
+                                    <option>Collège</option>
+                                    <option>Lycée</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Dernier établissement fréquenté</label>
+                                <input type="text" placeholder="Nom de l'école">
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary);">Informations des parents</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nom complet du Responsable</label>
+                                <input type="text" placeholder="Père, Mère ou Tuteur" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Profession</label>
+                                <input type="text" placeholder="Ex: Ingénieur, Commerçant">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Téléphone</label>
+                                <input type="tel" placeholder="+221 ..." required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="parent@exemple.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Adresse de résidence</label>
+                            <input type="text" placeholder="Quartier, Rue, Ville">
+                        </div>
+
+                        <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 1rem;">Envoyer le dossier de pré-inscription</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frais de Scolarité -->
+    <section class="section-padding" id="fraisSection" style="background: white;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; color: var(--slate-900); font-weight: 800;">Frais de Scolarité</h2>
+                <div style="width: 80px; height: 4px; background: var(--accent); margin: 1rem auto;"></div>
+                <p style="color: #64748B; font-size: 1.05rem; max-width: 600px; margin: 0 auto;">Des tarifs adaptés à chaque cycle pour offrir une éducation d'excellence à votre enfant.</p>
+            </div>
+
+            <!-- Grille des frais par niveau -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+
+                <!-- Maternelle -->
+                <div style="background: linear-gradient(135deg, #fff9e6 0%, #fffef5 100%); border-radius: 25px; padding: 2.5rem; text-align: center; box-shadow: 0 8px 30px rgba(212,175,55,0.12); border-top: 5px solid var(--accent); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform=''">
+                    <div style="width: 65px; height: 65px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-baby" style="font-size: 1.8rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0.3rem;">Maternelle</h3>
+                    <p style="color: #64748B; font-size: 0.85rem; margin-bottom: 1.5rem;">Petite, Moyenne & Grande Section</p>
+                    <div style="background: rgba(212,175,55,0.08); border-radius: 15px; padding: 1.2rem; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.7rem;">
+                            <span style="color: #64748B; font-size: 0.9rem;"><i class="fas fa-file-signature" style="margin-right: 5px;"></i>Inscription</span>
+                            <strong style="color: var(--accent);">50 000 FCFA</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.7rem;">
+                            <span style="color: #64748B; font-size: 0.9rem;"><i class="fas fa-calendar-day" style="margin-right: 5px;"></i>Mensualité</span>
+                            <strong style="color: var(--accent);">50 000 FCFA</strong>
+                        </div>
+                        <div style="border-top: 1px dashed rgba(212,175,55,0.3); padding-top: 0.7rem; display: flex; justify-content: space-between;">
+                            <span style="color: #475569; font-size: 0.9rem; font-weight: 600;">Total annuel</span>
+                            <strong style="color: var(--slate-900); font-size: 1.05rem;">550 000 FCFA</strong>
+                        </div>
+                    </div>
+                    <span style="font-size: 0.78rem; color: #94A3B8;">× 10 mois d'école</span>
+                </div>
+
+                <!-- Primaire -->
+                <div style="background: linear-gradient(135deg, #f0fdf4 0%, #f8fffc 100%); border-radius: 25px; padding: 2.5rem; text-align: center; box-shadow: 0 8px 30px rgba(16,185,129,0.10); border-top: 5px solid var(--primary); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform=''">
+                    <div style="width: 65px; height: 65px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-pencil-ruler" style="font-size: 1.8rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0.3rem;">Primaire</h3>
+                    <p style="color: #64748B; font-size: 0.85rem; margin-bottom: 1.5rem;">CI, CP, CE1, CE2, CM1, CM2</p>
+                    <div style="background: rgba(16,185,129,0.06); border-radius: 15px; padding: 1.2rem; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.7rem;">
+                            <span style="color: #64748B; font-size: 0.9rem;"><i class="fas fa-file-signature" style="margin-right: 5px;"></i>Inscription</span>
+                            <strong style="color: var(--primary);">50 000 FCFA</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.7rem;">
+                            <span style="color: #64748B; font-size: 0.9rem;"><i class="fas fa-calendar-day" style="margin-right: 5px;"></i>Mensualité</span>
+                            <strong style="color: var(--primary);">60 000 FCFA</strong>
+                        </div>
+                        <div style="border-top: 1px dashed rgba(16,185,129,0.3); padding-top: 0.7rem; display: flex; justify-content: space-between;">
+                            <span style="color: #475569; font-size: 0.9rem; font-weight: 600;">Total annuel</span>
+                            <strong style="color: var(--slate-900); font-size: 1.05rem;">650 000 FCFA</strong>
+                        </div>
+                    </div>
+                    <span style="font-size: 0.78rem; color: #94A3B8;">× 10 mois d'école</span>
+                </div>
+
+                <!-- Collège -->
+                <div style="background: linear-gradient(135deg, #fff9e6 0%, #fffef5 100%); border-radius: 25px; padding: 2.5rem; text-align: center; box-shadow: 0 8px 30px rgba(212,175,55,0.12); border-top: 5px solid var(--accent); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform=''">
+                    <div style="width: 65px; height: 65px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-book-open" style="font-size: 1.8rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0.3rem;">Collège</h3>
+                    <p style="color: #64748B; font-size: 0.85rem; margin-bottom: 1.5rem;">6ème, 5ème, 4ème, 3ème</p>
+                    <div style="background: rgba(212,175,55,0.08); border-radius: 15px; padding: 1.2rem; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.7rem;">
+                            <span style="color: #64748B; font-size: 0.9rem;"><i class="fas fa-file-signature" style="margin-right: 5px;"></i>Inscription</span>
+                            <strong style="color: var(--accent);">50 000 FCFA</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.7rem;">
+                            <span style="color: #64748B; font-size: 0.9rem;"><i class="fas fa-calendar-day" style="margin-right: 5px;"></i>Mensualité</span>
+                            <strong style="color: var(--accent);">75 000 FCFA</strong>
+                        </div>
+                        <div style="border-top: 1px dashed rgba(212,175,55,0.3); padding-top: 0.7rem; display: flex; justify-content: space-between;">
+                            <span style="color: #475569; font-size: 0.9rem; font-weight: 600;">Total annuel</span>
+                            <strong style="color: var(--slate-900); font-size: 1.05rem;">800 000 FCFA</strong>
+                        </div>
+                    </div>
+                    <span style="font-size: 0.78rem; color: #94A3B8;">× 10 mois d'école</span>
+                </div>
+
+                <!-- Lycée -->
+                <div style="background: linear-gradient(135deg, #f0fdf4 0%, #f8fffc 100%); border-radius: 25px; padding: 2.5rem; text-align: center; box-shadow: 0 8px 30px rgba(16,185,129,0.10); border-top: 5px solid var(--primary); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform=''">
+                    <div style="width: 65px; height: 65px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-graduation-cap" style="font-size: 1.8rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0.3rem;">Lycée</h3>
+                    <p style="color: #64748B; font-size: 0.85rem; margin-bottom: 1.5rem;">2nde, 1ère, Terminale</p>
+                    <div style="background: rgba(16,185,129,0.06); border-radius: 15px; padding: 1.2rem; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.7rem;">
+                            <span style="color: #64748B; font-size: 0.9rem;"><i class="fas fa-file-signature" style="margin-right: 5px;"></i>Inscription</span>
+                            <strong style="color: var(--primary);">50 000 FCFA</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.7rem;">
+                            <span style="color: #64748B; font-size: 0.9rem;"><i class="fas fa-calendar-day" style="margin-right: 5px;"></i>Mensualité</span>
+                            <strong style="color: var(--primary);">90 000 FCFA</strong>
+                        </div>
+                        <div style="border-top: 1px dashed rgba(16,185,129,0.3); padding-top: 0.7rem; display: flex; justify-content: space-between;">
+                            <span style="color: #475569; font-size: 0.9rem; font-weight: 600;">Total annuel</span>
+                            <strong style="color: var(--slate-900); font-size: 1.05rem;">950 000 FCFA</strong>
+                        </div>
+                    </div>
+                    <span style="font-size: 0.78rem; color: #94A3B8;">× 10 mois d'école</span>
+                </div>
+
+            </div>
+
+            <!-- Frais supplémentaires + Facilités -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: start;">
+
+                <!-- Frais supplémentaires -->
+                <div style="background: #F8FAFC; border-radius: 20px; padding: 2.5rem;">
+                    <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--slate-900); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.8rem;">
+                        <i class="fas fa-plus-circle" style="color: var(--accent);"></i> Frais Supplémentaires
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #E2E8F0;">
+                            <span style="display: flex; align-items: center; gap: 0.6rem; color: #475569;"><i class="fas fa-file-alt" style="color: var(--primary);"></i> Frais d'inscription</span>
+                            <strong style="color: var(--slate-900);">50 000 FCFA</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #E2E8F0;">
+                            <span style="display: flex; align-items: center; gap: 0.6rem; color: #475569;"><i class="fas fa-bus" style="color: var(--primary);"></i> Transport scolaire</span>
+                            <strong style="color: var(--slate-900);">80 000 FCFA</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="display: flex; align-items: center; gap: 0.6rem; color: #475569;"><i class="fas fa-utensils" style="color: var(--primary);"></i> Cantine scolaire</span>
+                            <strong style="color: var(--slate-900);">120 000 FCFA</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facilités de paiement -->
+                <div style="background: linear-gradient(135deg, var(--primary) 0%, #065F46 100%); border-radius: 20px; padding: 2.5rem; color: white;">
+                    <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.8rem;">
+                        <i class="fas fa-hand-holding-usd"></i> Facilités de Paiement
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: rgba(255,255,255,0.2); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fas fa-check"></i></div>
+                            <div><strong>Paiement en 1 fois</strong><br><span style="font-size: 0.9rem; opacity: 0.85;">Réduction de 5% sur le total annuel</span></div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: rgba(255,255,255,0.2); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fas fa-check"></i></div>
+                            <div><strong>Paiement en 2 fois</strong><br><span style="font-size: 0.9rem; opacity: 0.85;">50% à l'inscription, 50% en janvier</span></div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: rgba(255,255,255,0.2); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fas fa-check"></i></div>
+                            <div><strong>Paiement en 3 fois</strong><br><span style="font-size: 0.9rem; opacity: 0.85;">Répartition sur toute l'année scolaire</span></div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div style="background: rgba(255,255,255,0.2); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><i class="fas fa-star"></i></div>
+                            <div><strong>Bourse au mérite</strong><br><span style="font-size: 0.9rem; opacity: 0.85;">Pour les meilleurs élèves de chaque classe</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Note de bas de section -->
+            <div style="margin-top: 3rem; text-align: center; background: #FFF9E6; border-radius: 15px; padding: 1.5rem 2rem; border-left: 5px solid var(--accent);">
+                <p style="color: #6B5200; font-size: 0.95rem;">
+                    <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
+                    Pour toute question sur les tarifs ou pour bénéficier d'un devis personnalisé, contactez notre secrétariat au <strong>+221 78 863 65 77</strong> ou rendez-vous directement à l'accueil.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <a href="index.html" class="logo" style="color: var(--white); margin-bottom: 1.5rem;">ÉMERAUDE <span>ACADEMY</span></a>
+                    <p style="color: #94A3B8; margin-bottom: 1.5rem;">L'excellence académique alliée aux valeurs humaines pour former les leaders de demain à Thiès.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://facebook.com" target="_blank" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/221788636577" target="_blank" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-section-title">Liens Rapides</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="programs.html">Formations</a></li>
+                        <li><a href="admissions.html">Inscriptions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-section-title">Contact</h4>
+                    <p style="color: #94A3B8; font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-location-dot" style="margin-right: 0.4rem;"></i> Thiès, Sénégal</p>
+                    <p style="color: #94A3B8; font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-phone" style="margin-right: 0.4rem;"></i> +221 78 863 65 77</p>
+                    <p style="color: #94A3B8; font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 0.4rem;"></i> contact@emeraude-academy.sn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Groupe Scolaire l'Émeraude. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <!-- Boutons Flottants -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <a href="https://wa.me/221788636577" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</body>
+</html>

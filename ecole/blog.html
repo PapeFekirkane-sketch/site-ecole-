@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités | Groupe Scolaire l'Émeraude</title>
+    <meta name="description" content="Suivez les dernières actualités et événements du Groupe Scolaire l'Émeraude.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blog-hero {
+            background: linear-gradient(rgba(16, 185, 129, 0.9), rgba(6, 95, 70, 0.9)), url('assets/images/library.png') center/cover;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .blog-page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 3rem;
+        }
+
+        .blog-page-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-page-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .blog-page-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .blog-page-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.3));
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 1;
+        }
+
+        .blog-page-body {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #94A3B8;
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .blog-meta i {
+            color: var(--primary);
+            font-size: 0.8rem;
+        }
+
+        .blog-page-title {
+            font-size: 1.4rem;
+            font-family: var(--font-title);
+            color: var(--slate-900);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .blog-page-excerpt {
+            color: #64748B;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .blog-read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .blog-read-more:hover {
+            color: var(--accent);
+            gap: 1rem;
+        }
+
+        /* --- Article Detail Section --- */
+        .article-detail {
+            display: none;
+            padding: 80px 0;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .article-detail.active {
+            display: block;
+        }
+
+        .article-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .article-back:hover {
+            gap: 1rem;
+            color: var(--accent);
+        }
+
+        .article-header-img {
+            width: 100%;
+            height: 400px;
+            border-radius: 25px;
+            object-fit: cover;
+            margin-bottom: 3rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .article-meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .article-meta-bar .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748B;
+            font-size: 0.9rem;
+        }
+
+        .article-meta-bar .meta-item i {
+            color: var(--primary);
+        }
+
+        .article-category-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .article-body {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .article-body h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .article-body h3 {
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+        }
+
+        .article-body p {
+            color: #475569;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            background: var(--primary-light);
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .article-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .article-gallery img {
+            border-radius: 15px;
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .article-share {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .article-share span {
+            font-weight: 700;
+            color: var(--slate-900);
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .share-btn.facebook { background: #1877F2; }
+        .share-btn.whatsapp { background: #25D366; }
+        .share-btn.twitter { background: #1DA1F2; }
+
+        @media (max-width: 768px) {
+            .article-header-img {
+                height: 250px;
+            }
+            .article-body h1 {
+                font-size: 1.8rem;
+            }
+            .article-gallery {
+                grid-template-columns: 1fr;
+            }
+            .blog-page-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="padding-top: 80px;">
+
+    <!-- Header -->
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">
+                     <img src="assets/images/logo.png" alt="Logo" style="height: 40px;">
+                    ÉMERAUDE <span>ACADEMY</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">À Propos</a></li>
+                    <li><a href="programs.html">Formations</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="admissions.html">Admission</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Blog Hero -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Actualités & Blog</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto;">Restez informés des dernières nouvelles, événements et réalisations de notre communauté scolaire.</p>
+        </div>
+    </section>
+
+    <!-- Blog List Section -->
+    <section class="section-padding bg-light" id="blogList">
+        <div class="container">
+            <div class="blog-page-grid">
+
+                <!-- Article 1: Semaine des Sciences -->
+                <article class="blog-page-card" id="card-sciences">
+                    <div class="blog-page-img" style="background-image: url('https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=80');">
+                        <span class="blog-category">Sciences</span>
+                    </div>
+                    <div class="blog-page-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 15 Avril 2026</span>
+                            <span><i class="fas fa-clock"></i> 4 min de lecture</span>
+                        </div>
+                        <h3 class="blog-page-title">Semaine des Sciences : Nos élèves brillent à l'exposition annuelle</h3>
+                        <p class="blog-page-excerpt">Nos élèves ont participé à la grande exposition scientifique annuelle, démontrant leur créativité et leur esprit d'analyse à travers des projets innovants.</p>
+                        <a href="#" class="blog-read-more" onclick="showArticle('sciences'); return false;">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Article 2: Journée Portes Ouvertes -->
+                <article class="blog-page-card" id="card-portes-ouvertes">
+                    <div class="blog-page-img" style="background-image: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80');">
+                        <span class="blog-category">Événement</span>
+                    </div>
+                    <div class="blog-page-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 02 Mars 2026</span>
+                            <span><i class="fas fa-clock"></i> 3 min de lecture</span>
+                        </div>
+                        <h3 class="blog-page-title">Journée Portes Ouvertes : Un succès retentissant</h3>
+                        <p class="blog-page-excerpt">Un grand merci à tous les parents qui sont venus découvrir nos installations et nos méthodes pédagogiques lors de cette journée exceptionnelle.</p>
+                        <a href="#" class="blog-read-more" onclick="showArticle('portes-ouvertes'); return false;">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Article 3: Remise des Diplômes -->
+                <article class="blog-page-card" id="card-diplomes">
+                    <div class="blog-page-img" style="background-image: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80');">
+                        <span class="blog-category">Cérémonie</span>
+                    </div>
+                    <div class="blog-page-body">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 10 Février 2026</span>
+                            <span><i class="fas fa-clock"></i> 5 min de lecture</span>
+                        </div>
+                        <h3 class="blog-page-title">Remise des Diplômes : Promotion 2025 à l'honneur</h3>
+                        <p class="blog-page-excerpt">Félicitations à notre promotion sortante pour leurs excellents résultats aux examens du Baccalauréat, une fierté pour toute la communauté.</p>
+                        <a href="#" class="blog-read-more" onclick="showArticle('diplomes'); return false;">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ARTICLE DÉTAIL : Semaine des Sciences -->
+    <!-- ============================================ -->
+    <section class="article-detail" id="article-sciences">
+        <div class="container">
+            <div class="article-body">
+                <a class="article-back" onclick="hideArticle()"><i class="fas fa-arrow-left"></i> Retour aux actualités</a>
+                
+                <h1>Semaine des Sciences : Nos élèves brillent à l'exposition annuelle</h1>
+
+                <div class="article-meta-bar">
+                    <div class="meta-item"><i class="fas fa-calendar-alt"></i> 15 Avril 2026</div>
+                    <div class="meta-item"><i class="fas fa-user"></i> Par Mme Diop</div>
+                    <div class="meta-item"><i class="fas fa-clock"></i> 4 min de lecture</div>
+                    <span class="article-category-tag">Sciences</span>
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&q=80&w=1200" alt="Semaine des Sciences" class="article-header-img">
+
+                <p>Du 8 au 12 avril 2026, le Groupe Scolaire l'Émeraude a vibré au rythme de la <strong>Semaine des Sciences</strong>. Cet événement annuel, devenu un rendez-vous incontournable, a permis à nos élèves de la 6ème à la Terminale de présenter leurs projets scientifiques devant un jury composé d'enseignants et d'experts invités.</p>
+
+                <h3>🔬 Des projets remarquables</h3>
+                <p>Cette année, plus de <strong>45 projets</strong> ont été présentés, couvrant des domaines variés : énergies renouvelables, biologie végétale, robotique, et même intelligence artificielle. Le niveau de créativité a bluffé l'ensemble du jury.</p>
+
+                <blockquote>
+                    « Je suis impressionnée par la maturité scientifique de ces jeunes élèves. Certains projets rivalisent avec des travaux universitaires. » — Dr. Aminata Sall, membre du jury.
+                </blockquote>
+
+                <h3>🏆 Les lauréats</h3>
+                <p>Le premier prix a été décerné à l'équipe de Terminale S composée de <strong>Moussa Diallo, Fatou Sarr et Ibrahima Ndiaye</strong> pour leur projet de station météo connectée alimentée par énergie solaire. Le deuxième prix revient à un groupe de 3ème qui a conçu un système de filtration d'eau à faible coût.</p>
+
+                <div class="article-gallery">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=600" alt="Projet scientifique">
+                    <img src="https://images.unsplash.com/photo-1581093458791-9d42e3c2fd42?auto=format&fit=crop&q=80&w=600" alt="Laboratoire">
+                </div>
+
+                <h3>🎯 L'objectif pédagogique</h3>
+                <p>Au-delà de la compétition, la Semaine des Sciences vise à développer l'esprit critique, le travail d'équipe et la démarche expérimentale chez nos élèves. C'est aussi l'occasion de susciter des vocations dans les domaines STEM (Science, Technologie, Ingénierie, Mathématiques).</p>
+
+                <p>Rendez-vous l'année prochaine pour une édition encore plus spectaculaire !</p>
+
+                <div class="article-share">
+                    <span>Partager :</span>
+                    <a class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    <a class="share-btn twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ARTICLE DÉTAIL : Journée Portes Ouvertes -->
+    <!-- ============================================ -->
+    <section class="article-detail" id="article-portes-ouvertes">
+        <div class="container">
+            <div class="article-body">
+                <a class="article-back" onclick="hideArticle()"><i class="fas fa-arrow-left"></i> Retour aux actualités</a>
+
+                <h1>Journée Portes Ouvertes : Un succès retentissant</h1>
+
+                <div class="article-meta-bar">
+                    <div class="meta-item"><i class="fas fa-calendar-alt"></i> 02 Mars 2026</div>
+                    <div class="meta-item"><i class="fas fa-user"></i> Par M. Fall</div>
+                    <div class="meta-item"><i class="fas fa-clock"></i> 3 min de lecture</div>
+                    <span class="article-category-tag">Événement</span>
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80&w=1200" alt="Journée Portes Ouvertes" class="article-header-img">
+
+                <p>Le samedi 1er mars 2026, le Groupe Scolaire l'Émeraude a ouvert grand ses portes à plus de <strong>300 familles</strong> venues de tout Dakar et sa banlieue. Cette journée a été l'occasion de découvrir notre campus, nos méthodes pédagogiques et l'ensemble de nos services.</p>
+
+                <h3>🏫 Visite guidée du campus</h3>
+                <p>Les visiteurs ont pu parcourir l'ensemble de nos installations : les salles de classe équipées de tableaux interactifs, la <strong>bibliothèque numérique</strong>, le laboratoire de sciences, la salle informatique et nos terrains de sport. Chaque espace a été présenté par nos élèves ambassadeurs, fiers de montrer leur cadre d'apprentissage.</p>
+
+                <blockquote>
+                    « C'est la première fois que je visite une école aussi bien équipée à Dakar. L'environnement est vraiment propice à l'épanouissement des enfants. » — M. Ndoye, parent visiteur.
+                </blockquote>
+
+                <h3>👩‍🏫 Rencontres avec les enseignants</h3>
+                <p>Les parents ont eu l'opportunité de s'entretenir directement avec les enseignants de chaque cycle : maternelle, primaire et secondaire. Des ateliers de démonstration en anglais, en sciences et en informatique ont permis de montrer concrètement nos méthodes d'enseignement innovantes.</p>
+
+                <div class="article-gallery">
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=80&w=600" alt="Visite école">
+                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&q=80&w=600" alt="Parents et enseignants">
+                </div>
+
+                <h3>📋 Inscriptions en hausse</h3>
+                <p>Suite à cette journée, nous avons reçu plus de <strong>80 demandes de pré-inscription</strong> pour la rentrée 2026-2027. Nous remercions chaleureusement toutes les familles qui nous ont fait confiance et nous nous engageons à maintenir le niveau d'excellence qui fait notre réputation.</p>
+
+                <p>Si vous n'avez pas pu assister à cette journée, n'hésitez pas à nous contacter pour organiser une <a href="contact.html" style="color: var(--primary); font-weight: 600;">visite privée</a>.</p>
+
+                <div class="article-share">
+                    <span>Partager :</span>
+                    <a class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    <a class="share-btn twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ARTICLE DÉTAIL : Remise des Diplômes -->
+    <!-- ============================================ -->
+    <section class="article-detail" id="article-diplomes">
+        <div class="container">
+            <div class="article-body">
+                <a class="article-back" onclick="hideArticle()"><i class="fas fa-arrow-left"></i> Retour aux actualités</a>
+
+                <h1>Remise des Diplômes : La Promotion 2025 à l'honneur</h1>
+
+                <div class="article-meta-bar">
+                    <div class="meta-item"><i class="fas fa-calendar-alt"></i> 10 Février 2026</div>
+                    <div class="meta-item"><i class="fas fa-user"></i> Par Mme Ndiaye</div>
+                    <div class="meta-item"><i class="fas fa-clock"></i> 5 min de lecture</div>
+                    <span class="article-category-tag">Cérémonie</span>
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=1200" alt="Remise des Diplômes" class="article-header-img">
+
+                <p>C'est avec une immense fierté que le Groupe Scolaire l'Émeraude a célébré la <strong>Promotion 2025</strong> lors d'une cérémonie grandiose organisée le 8 février 2026 dans notre amphithéâtre. En présence des parents, de personnalités du monde éducatif et des autorités locales, nos diplômés ont reçu leurs parchemins sous les applaudissements.</p>
+
+                <h3>🎓 Des résultats exceptionnels</h3>
+                <p>La promotion 2025 a enregistré des résultats historiques aux examens nationaux :</p>
+                <ul style="margin: 1rem 0 1.5rem 2rem; color: #475569; line-height: 2;">
+                    <li><strong>100%</strong> de réussite au CFEE (Certificat de Fin d'Études Élémentaires)</li>
+                    <li><strong>98%</strong> de réussite au BFEM (Brevet de Fin d'Études Moyennes)</li>
+                    <li><strong>95%</strong> de réussite au Baccalauréat, dont <strong>12 mentions Très Bien</strong></li>
+                </ul>
+
+                <blockquote>
+                    « Ces résultats sont le fruit d'un travail acharné, d'un encadrement de qualité et surtout de la confiance que les parents nous accordent chaque année. » — M. Fall, Directeur Général.
+                </blockquote>
+
+                <h3>🌟 Les majors de promotion</h3>
+                <p>Trois élèves se sont particulièrement distingués cette année. <strong>Aïssatou Ba</strong>, major du Baccalauréat série S avec une moyenne de 17.8/20, a reçu une bourse d'études pour poursuivre ses études d'ingénieur en France. <strong>Ousmane Sow</strong> et <strong>Mariama Diallo</strong>, respectivement majors en séries L et ES, ont également été honorés.</p>
+
+                <div class="article-gallery">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c476?auto=format&fit=crop&q=80&w=600" alt="Cérémonie de remise">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=600" alt="Étudiants diplômés">
+                </div>
+
+                <h3>🎉 Un moment d'émotion</h3>
+                <p>La soirée s'est poursuivie avec des discours émouvants des délégués de classe, un spectacle musical organisé par le club de musique, et un cocktail dînatoire pour les familles. Un moment de partage et de gratitude qui restera gravé dans les mémoires.</p>
+
+                <p>Nous souhaitons à tous nos anciens élèves le meilleur dans leurs études supérieures et dans leur vie professionnelle. Ils seront toujours les bienvenus à l'Émeraude Academy ! 💚</p>
+
+                <div class="article-share">
+                    <span>Partager :</span>
+                    <a class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    <a class="share-btn twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <a href="index.html" class="logo" style="color: var(--white); margin-bottom: 1.5rem;">ÉMERAUDE <span>ACADEMY</span></a>
+                    <p style="color: #94A3B8; margin-bottom: 1.5rem;">L'excellence académique alliée aux valeurs humaines pour former les leaders de demain à Thiès.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://facebook.com" target="_blank" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/221788636577" target="_blank" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-section-title">Liens Rapides</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="programs.html">Formations</a></li>
+                        <li><a href="admissions.html">Inscriptions</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4 class="footer-section-title">Contact</h4>
+                    <p style="color: #94A3B8; font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-location-dot" style="margin-right: 0.4rem;"></i> Thiès, Sénégal</p>
+                    <p style="color: #94A3B8; font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-phone" style="margin-right: 0.4rem;"></i> +221 78 863 65 77</p>
+                    <p style="color: #94A3B8; font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 0.4rem;"></i> contact@emeraude-academy.sn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Groupe Scolaire l'Émeraude. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Blog Article Show/Hide Logic
+        const blogHero = document.querySelector('.blog-hero');
+
+        function showArticle(articleId) {
+            // Hide blog list and hero
+            document.getElementById('blogList').style.display = 'none';
+            if (blogHero) blogHero.style.display = 'none';
+            
+            // Hide all articles first
+            document.querySelectorAll('.article-detail').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show the selected article
+            const article = document.getElementById('article-' + articleId);
+            if (article) {
+                article.classList.add('active');
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function hideArticle() {
+            // Hide all articles
+            document.querySelectorAll('.article-detail').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show blog list and hero
+            document.getElementById('blogList').style.display = 'block';
+            if (blogHero) blogHero.style.display = 'block';
+
+            // Scroll to blog list
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle direct link with hash (from about.html)
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash;
+            if (hash) {
+                const articleId = hash.replace('#', '');
+                // Check if it matches an article
+                const article = document.getElementById('article-' + articleId);
+                if (article) {
+                    showArticle(articleId);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
